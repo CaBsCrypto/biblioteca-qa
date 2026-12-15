@@ -1,0 +1,25 @@
+name: Biblioteca QA · controles públicos
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: biblioteca-qa-stability
+  cancel-in-progress: false
+jobs:
+  stability:
+    if: github.event_name == 'workflow_dispatch' || vars.BIBLIOTECA_PILOT_MONITOR == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run qa:flows

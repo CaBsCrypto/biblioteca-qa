@@ -1,0 +1,1 @@
+{"name":"biblioteca-qa","private":true,"type":"module","scripts":{"qa:flows":"node scripts/qa-flows.mjs"},"dependencies":{"@modelcontextprotocol/sdk":"1.32.1"}}
